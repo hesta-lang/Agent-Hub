@@ -1,0 +1,54 @@
+name: Multi-agent coding task
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task for GPT coordinator, Claude implementer and DeepSeek reviewer
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-hub-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  agent-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -e .
+
+      - name: Run multi-agent review (read-only)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          AGENT_TASK: ${{ inputs.task }}
+        run: python -m agent_hub --repo . --task "$AGENT_TASK"
+
+      - name: Upload reports and proposed patch
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-hub-${{ github.run_id }}
+          path: runs/
+          if-no-files-found: warn
+          retention-days: 14
