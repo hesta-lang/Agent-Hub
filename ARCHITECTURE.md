@@ -1,17 +1,17 @@
-# Arquitectura v0.2.0
+# Arquitectura v0.3.0
 
 | Agente | Proveedor | Función | Autoridad |
 |---|---|---|---|
 | Coordinador | OpenAI GPT | Analiza requisitos, planifica y define pruebas | No modifica archivos |
 | Implementador | Anthropic Claude | Propone un parche unificado | No aplica ni publica cambios |
-| Revisor | DeepSeek | Audita el parche y emite APPROVE/REJECT | Puede bloquear; no reescribe el parche |
+| Revisor | OpenAI GPT | Audita el parche y emite APPROVE/REJECT | Puede bloquear; no reescribe el parche |
 
 ## Secuencia
 
-1. Recopilar un contexto limitado del árbol Git.
+1. Recopilar un contexto limitado del árbol Git, excluyendo rutas comunes de credenciales.
 2. GPT redacta plan, riesgos y criterios de aceptación.
 3. Claude genera un diff unificado.
-4. DeepSeek revisa corrección, regresiones, seguridad y compatibilidad.
+4. GPT revisa corrección, regresiones, seguridad y compatibilidad.
 5. Guardar informes y parche en `runs/<id>/`.
 6. No aplicar, confirmar, publicar ni fusionar por defecto.
 
@@ -21,6 +21,7 @@
 - Cada proveedor requiere credenciales, cuota y facturación independientes.
 - Los agentes solo comparten el contexto explícitamente enviado.
 - Una revisión favorable no sustituye compilaciones ni pruebas de ejecución.
+- El workflow actual trabaja sobre el repositorio que lo contiene; el soporte de repositorios destino externos todavía no está implementado.
 
 ## Restricciones GTA SA Android
 
