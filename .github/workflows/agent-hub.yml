@@ -1,10 +1,10 @@
-name: Multi-agent coding task
+name: GPT + Claude Agent Hub
 
 on:
   workflow_dispatch:
     inputs:
       task:
-        description: Task for GPT coordinator, Claude implementer and DeepSeek reviewer
+        description: Task for GPT coordinator, Claude implementer and GPT reviewer
         required: true
         type: string
 
@@ -33,14 +33,12 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -e .
 
-      - name: Run multi-agent review (read-only)
+      - name: Run two-provider agent workflow (read-only)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
-          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           AGENT_TASK: ${{ inputs.task }}
         run: python -m agent_hub --repo . --task "$AGENT_TASK"
 
