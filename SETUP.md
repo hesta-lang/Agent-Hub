@@ -1,22 +1,30 @@
 # Configuración
 
-## 1. Crear claves API
+## 1. Claves API
 
-Genera una clave independiente en los paneles de desarrollador de OpenAI, Anthropic y DeepSeek. Cada servicio factura su API por separado de las suscripciones de chat.
+Crea una clave de OpenAI y otra de Anthropic. Cada API se factura por separado de las suscripciones de ChatGPT o Claude.
 
-## 2. Añadir secretos a GitHub
+## 2. Secretos de GitHub
 
-En Settings → Secrets and variables → Actions → New repository secret crea `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` y `DEEPSEEK_API_KEY`.
+En Settings → Secrets and variables → Actions → New repository secret crea:
 
-No compartas las claves en esta conversación ni las guardes en el código.
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
 
-## 3. Configurar modelos
+No compartas las claves en conversaciones ni las guardes en el repositorio.
 
-En Settings → Secrets and variables → Actions → Variables crea `OPENAI_MODEL`, `ANTHROPIC_MODEL` y `DEEPSEEK_MODEL`. Usa identificadores habilitados en cada cuenta API. El nombre GPT-6 de la aplicación ChatGPT no demuestra acceso API a un identificador concreto.
+## 3. Variables de modelos
+
+En Settings → Secrets and variables → Actions → Variables crea:
+
+- `OPENAI_MODEL` = `gpt-6.2-astra`
+- `ANTHROPIC_MODEL` = `claude-opus-5-5`
+
+Los identificadores deben estar habilitados en las respectivas cuentas API. Si un proveedor devuelve un error de modelo no encontrado o sin acceso, verifica el catálogo y el acceso de esa cuenta.
 
 ## 4. Ejecutar
 
-Abre Actions → Multi-agent coding task → Run workflow. Escribe la tarea y ejecuta. Descarga el artefacto generado y revisa el plan, diff y auditoría antes de aplicar cambios.
+Abre Actions → GPT + Claude Agent Hub → Run workflow. Escribe una tarea y ejecuta. Descarga el artefacto generado y revisa el plan, el diff y la auditoría antes de aplicar cambios.
 
 ## 5. Ejecución local
 
