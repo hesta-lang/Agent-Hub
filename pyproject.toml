@@ -3,9 +3,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gpt-claude-deepseek-agent-hub"
-version = "0.2.0"
-description = "Guarded multi-agent coding workflow using OpenAI, Anthropic and DeepSeek APIs"
+name = "gpt-claude-agent-hub"
+version = "0.3.0"
+description = "Guarded two-provider coding workflow using OpenAI and Anthropic APIs"
 requires-python = ">=3.11"
 dependencies = ["openai>=1.60.0", "anthropic>=0.45.0", "python-dotenv>=1.0.1"]
 
