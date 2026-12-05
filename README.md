@@ -1,10 +1,10 @@
-# GPT + Claude + DeepSeek Agent Hub
+# GPT + Claude Agent Hub
 
-Orquestador multiagente para tareas de desarrollo:
+Orquestador de dos proveedores para tareas de desarrollo:
 
 1. GPT analiza la tarea y redacta el plan.
 2. Claude implementa y devuelve un parche unificado.
-3. DeepSeek revisa el parche de forma independiente y puede rechazarlo.
+3. GPT revisa el parche de forma independiente y puede rechazarlo.
 4. Los informes y el parche se guardan como artefactos de GitHub Actions.
 
 **Por defecto no se modifica, confirma, publica ni fusiona código.**
@@ -13,10 +13,10 @@ Orquestador multiagente para tareas de desarrollo:
 
 - Python 3.11+
 - Git
-- Claves API independientes de OpenAI, Anthropic y DeepSeek
-- Identificadores de modelos habilitados en cada cuenta API
+- Claves API independientes de OpenAI y Anthropic
+- Identificadores de modelos habilitados en ambas cuentas API
 
-Las suscripciones de ChatGPT y Claude no incluyen necesariamente créditos API. El identificador de modelo de OpenAI debe verificarse en tu panel de API; no se deduce del modelo que aparece en la aplicación ChatGPT.
+Las suscripciones de ChatGPT y Claude no incluyen necesariamente créditos API. El identificador del modelo usado en la aplicación ChatGPT no garantiza por sí solo acceso al mismo modelo en la API.
 
 ## Ejecución local
 
@@ -31,15 +31,16 @@ python -m agent_hub --repo /ruta/al/repositorio --task "Describe el cambio"
 
 ## GitHub Actions
 
-Configura los secretos `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` y `DEEPSEEK_API_KEY` en Settings → Secrets and variables → Actions. Configura `OPENAI_MODEL`, `ANTHROPIC_MODEL` y `DEEPSEEK_MODEL` como variables con identificadores disponibles para tus cuentas. Después ejecuta Actions → Multi-agent coding task → Run workflow.
+Configura los secretos `OPENAI_API_KEY` y `ANTHROPIC_API_KEY` en Settings → Secrets and variables → Actions. Configura las variables `OPENAI_MODEL` y `ANTHROPIC_MODEL`. Después ejecuta Actions → GPT + Claude Agent Hub → Run workflow.
 
-El workflow solo lee el repositorio y sube un artefacto con el plan, la respuesta de Claude, el parche y la revisión de DeepSeek. No aplica ni publica cambios.
+El workflow solo lee el repositorio y sube un artefacto con el plan, la respuesta de Claude, el parche y la revisión de GPT. No aplica ni publica cambios.
 
 ## Seguridad
 
 - No pegues claves API en conversaciones, archivos del repositorio o artefactos.
 - No concedas a los modelos tokens de escritura de GitHub.
 - Revisa el parche y ejecuta pruebas del proyecto antes de aplicarlo manualmente en una rama.
-- La aprobación de DeepSeek no garantiza que el código sea correcto.
+- La aprobación de GPT no garantiza que el código sea correcto.
+- Los archivos que parecen contener credenciales o claves privadas se excluyen del contexto recopilado.
 
 Consulta [SETUP.md](SETUP.md) y [ARCHITECTURE.md](ARCHITECTURE.md).
